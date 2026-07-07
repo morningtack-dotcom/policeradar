@@ -1,0 +1,37 @@
+name: iOS Build (compile check)
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch: {}
+
+jobs:
+  build-simulator:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Build for iOS Simulator (no code signing needed)
+        run: |
+          xcodebuild \
+            -project PoliceRadar.xcodeproj \
+            -scheme PoliceRadar \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload .app build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PoliceRadar-simulator-app
+          path: build/Build/Products/Debug-iphonesimulator/PoliceRadar.app
+          if-no-files-found: error

@@ -1,0 +1,36 @@
+name: PoliceRadar
+options:
+  bundleIdPrefix: com.policeradar
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+configs:
+  Debug: debug
+  Release: release
+targets:
+  PoliceRadar:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: PoliceRadar
+        excludes:
+          - "Resources/Info-plist-keys.md"
+    info:
+      path: PoliceRadar/Resources/Info.plist
+      properties:
+        CFBundleDisplayName: Police Radar
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSLocationWhenInUseUsageDescription: "Police Radar использует ваше местоположение, чтобы показывать метки о дорожной обстановке рядом с вами и центрировать карту на вашем городе."
+        NSPhotoLibraryUsageDescription: "Нужно, чтобы вы могли прикрепить фото к метке. Мы автоматически считываем геометку и время съёмки из фото, если они есть."
+        NSCameraUsageDescription: "Нужно, чтобы вы могли сфотографировать ситуацию на дороге прямо из приложения."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.policeradar.app
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
